@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ICP Smart Services - Identity Verification Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/aegov-variables.css">
+    <link rel="stylesheet" href="assets/css/aegov-typography.css">
+</head>
+<body>
+    <!-- Landing Page Section -->
+    <div id="landing-section" class="landing-section">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <img src="assets/images/logo.svg" alt="ICP Smart Services Logo" class="logo-img">
+                        <h1>ICP Smart Services</h1>
+                    </div>
+                    <nav class="main-nav">
+                        <button class="btn btn-primary" onclick="scrollToSection('verification')">Start Verification</button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title text-h1">Secure Identity Verification</h2>
+                    <p class="hero-subtitle text-lg">Verify your identity quickly and securely with our streamlined verification process</p>
+                    <div class="hero-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">✓</div>
+                            <h3>Fast & Secure</h3>
+                            <p>Complete verification in minutes</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔒</div>
+                            <h3>Data Protected</h3>
+                            <p>Your data is encrypted and secure</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">✔</div>
+                            <h3>Instant Results</h3>
+                            <p>Get verification status immediately</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Verification Section -->
+    <section id="verification" class="verification-section">
+        <div class="container">
+            <div class="verification-wrapper">
+                <!-- Progress Indicator -->
+                <div class="progress-container">
+                    <ol class="steps-indicator steps-5">
+                        <li class="step-item current">
+                            <a href="#step-1" class="step-link">Personal Info</a>
+                        </li>
+                        <li class="step-item">
+                            <a href="#step-2" class="step-link">Contact Details</a>
+                        </li>
+                        <li class="step-item">
+                            <a href="#step-3" class="step-link">Document Upload</a>
+                        </li>
+                        <li class="step-item">
+                            <a href="#step-4" class="step-link">Biometric Data</a>
+                        </li>
+                        <li class="step-item">
+                            <a href="#step-5" class="step-link">Review & Submit</a>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Verification Form -->
+                <form id="verification-form" class="verification-form">
+                    <!-- Step 1: Personal Information -->
+                    <div id="step-1" class="form-step active">
+                        <h2 class="text-h3">Step 1: Personal Information</h2>
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">Full Name *</label>
+                            <div class="form-control-input">
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="fullName" 
+                                    class="form-control" 
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dateOfBirth" class="form-label">Date of Birth *</label>
+                                <div class="form-control-input">
+                                    <input 
+                                        type="date" 
+                                        id="dateOfBirth" 
+                                        name="dateOfBirth" 
+                                        class="form-control"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender" class="form-label">Gender *</label>
+                                <div class="form-control-input">
+                                    <select id="gender" name="gender" class="form-control" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nationalId" class="form-label">National ID *</label>
+                            <div class="form-control-input">
+                                <input 
+                                    type="text" 
+                                    id="nationalId" 
+                                    name="nationalId" 
+                                    class="form-control" 
+                                    placeholder="Enter your national ID"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continue to Step 2</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Contact Details -->
+                    <div id="step-2" class="form-step">
+                        <h2 class="text-h3">Step 2: Contact Details</h2>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <div class="form-control-input">
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-control" 
+                                    placeholder="your@email.com"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <div class="form-control-input">
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    class="form-control" 
+                                    placeholder="+971 XXXXXXXXX"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address" class="form-label">Current Address *</label>
+                            <div class="form-control-input">
+                                <input 
+                                    type="text" 
+                                    id="address" 
+                                    name="address" 
+                                    class="form-control" 
+                                    placeholder="Enter your current address"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city" class="form-label">City *</label>
+                                <div class="form-control-input">
+                                    <input 
+                                        type="text" 
+                                        id="city" 
+                                        name="city" 
+                                        class="form-control" 
+                                        placeholder="City"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emirate" class="form-label">Emirate *</label>
+                                <div class="form-control-input">
+                                    <select id="emirate" name="emirate" class="form-control" required>
+                                        <option value="">Select Emirate</option>
+                                        <option value="abu-dhabi">Abu Dhabi</option>
+                                        <option value="dubai">Dubai</option>
+                                        <option value="sharjah">Sharjah</option>
+                                        <option value="ajman">Ajman</option>
+                                        <option value="fujairah">Fujairah</option>
+                                        <option value="ras-al-khaimah">Ras Al Khaimah</option>
+                                        <option value="umm-al-quwain">Umm Al Quwain</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Back to Step 1</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continue to Step 3</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Document Upload -->
+                    <div id="step-3" class="form-step">
+                        <h2 class="text-h3">Step 3: Document Upload</h2>
+                        
+                        <div class="form-group">
+                            <label for="idDocument" class="form-label">ID Document (Front) *</label>
+                            <div class="file-upload-area" id="idDocumentArea">
+                                <input 
+                                    type="file" 
+                                    id="idDocument" 
+                                    name="idDocument" 
+                                    class="file-input" 
+                                    accept="image/*"
+                                    required
+                                >
+                                <div class="upload-placeholder">
+                                    <p>Click to upload or drag & drop</p>
+                                    <p class="text-sm">PNG, JPG, PDF up to 10MB</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="idDocumentBack" class="form-label">ID Document (Back) *</label>
+                            <div class="file-upload-area" id="idDocumentBackArea">
+                                <input 
+                                    type="file" 
+                                    id="idDocumentBack" 
+                                    name="idDocumentBack" 
+                                    class="file-input" 
+                                    accept="image/*"
+                                    required
+                                >
+                                <div class="upload-placeholder">
+                                    <p>Click to upload or drag & drop</p>
+                                    <p class="text-sm">PNG, JPG, PDF up to 10MB</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="proofOfAddress" class="form-label">Proof of Address *</label>
+                            <div class="file-upload-area" id="proofOfAddressArea">
+                                <input 
+                                    type="file" 
+                                    id="proofOfAddress" 
+                                    name="proofOfAddress" 
+                                    class="file-input" 
+                                    accept="image/*,.pdf"
+                                    required
+                                >
+                                <div class="upload-placeholder">
+                                    <p>Click to upload or drag & drop</p>
+                                    <p class="text-sm">Utility bill, lease agreement, etc.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Back to Step 2</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(4)">Continue to Step 4</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Biometric Data -->
+                    <div id="step-4" class="form-step">
+                        <h2 class="text-h3">Step 4: Biometric Data</h2>
+                        
+                        <div class="form-group">
+                            <label for="selfie" class="form-label">Selfie (Face Verification) *</label>
+                            <div class="file-upload-area" id="selfieArea">
+                                <input 
+                                    type="file" 
+                                    id="selfie" 
+                                    name="selfie" 
+                                    class="file-input" 
+                                    accept="image/*"
+                                    required
+                                >
+                                <div class="upload-placeholder">
+                                    <p>📷 Click to take a selfie or upload</p>
+                                    <p class="text-sm">Clear face photo, good lighting</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fingerprint" class="form-label">Fingerprint Scan *</label>
+                            <div class="biometric-input">
+                                <button type="button" class="btn btn-outline" id="fingerprintBtn">
+                                    👆 Scan Fingerprint
+                                </button>
+                                <p class="text-sm" id="fingerprintStatus">Not scanned yet</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input 
+                                    type="checkbox" 
+                                    id="consent" 
+                                    name="consent"
+                                    required
+                                >
+                                <label for="consent" class="checkbox-label">
+                                    I consent to the collection and processing of my biometric data
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Back to Step 3</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(5)">Continue to Step 5</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Review & Submit -->
+                    <div id="step-5" class="form-step">
+                        <h2 class="text-h3">Step 5: Review & Submit</h2>
+                        
+                        <div class="review-section">
+                            <div class="review-card">
+                                <h3 class="text-h5">Personal Information</h3>
+                                <dl class="review-list">
+                                    <dt>Full Name:</dt>
+                                    <dd id="review-fullName">-</dd>
+                                    <dt>Date of Birth:</dt>
+                                    <dd id="review-dob">-</dd>
+                                    <dt>National ID:</dt>
+                                    <dd id="review-nationalId">-</dd>
+                                </dl>
+                            </div>
+
+                            <div class="review-card">
+                                <h3 class="text-h5">Contact Information</h3>
+                                <dl class="review-list">
+                                    <dt>Email:</dt>
+                                    <dd id="review-email">-</dd>
+                                    <dt>Phone:</dt>
+                                    <dd id="review-phone">-</dd>
+                                    <dt>Address:</dt>
+                                    <dd id="review-address">-</dd>
+                                </dl>
+                            </div>
+
+                            <div class="review-card">
+                                <h3 class="text-h5">Documents Status</h3>
+                                <ul class="checklist">
+                                    <li class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        ID Document (Front & Back)
+                                    </li>
+                                    <li class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        Proof of Address
+                                    </li>
+                                    <li class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        Selfie Uploaded
+                                    </li>
+                                    <li class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        Fingerprint Recorded
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="agreement">
+                            <input 
+                                type="checkbox" 
+                                id="agreement" 
+                                name="agreement"
+                                required
+                            >
+                            <label for="agreement">
+                                I confirm that all information provided is accurate and complete
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(4)">Back to Step 4</button>
+                            <button type="submit" class="btn btn-success" onclick="submitVerification(event)">Submit for Verification</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section (Hidden initially) -->
+    <section id="results-section" class="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-wrapper">
+                <div class="results-card" id="results-card">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ICP Smart Services. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
